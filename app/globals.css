@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Tokens de cor — SeguidoresRapidosX (tema claro "papel")
+   Um único lugar. Alterou aqui, mudou o produto inteiro.
+--------------------------------------------------------------------------- */
+:root {
+  --paper: #fbf6ee;
+  --surface: #ffffff;
+  --line: #ece3d5;
+
+  --ink-900: #1a1512;
+  --ink-600: #57504a;
+  --ink-400: #8b837a;
+
+  --navy-950: #0b1020;
+  --navy-900: #101736;
+  --navy-800: #182247;
+  --navy-700: #24326b;
+
+  --cobalt-50: #eef3ff;
+  --cobalt-100: #d9e4ff;
+  --cobalt-500: #3b74ff;
+  --cobalt-600: #1f5aff;
+  --cobalt-700: #1848d6;
+
+  --emerald-50: #e7f7ef;
+  --emerald-500: #14b877;
+  --emerald-600: #10925c;
+  --emerald-700: #0c7147;
+
+  --coral-50: #fff0eb;
+  --coral-500: #ff6a3d;
+  --coral-600: #ec4f1f;
+
+  --tangerine-50: #fff0ea;
+  --tangerine-100: #ffe1d6;
+  --tangerine-500: #ff5a38;
+  --tangerine-600: #ea3f1c;
+
+  --sun-50: #fff6dc;
+  --sun-100: #ffeab0;
+  --sun-400: #ffc42e;
+  --sun-500: #f4ad00;
+
+  --grass-50: #e6f7ec;
+  --grass-100: #c6efd4;
+  --grass-500: #16b268;
+  --grass-600: #0e9457;
+
+  --amber-50: #fdf3e3;
+  --amber-600: #b7791f;
+  --amber-700: #935f16;
+
+  --rose-50: #fdecec;
+  --rose-500: #e5484d;
+  --rose-600: #c93b40;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink-900);
+  font-feature-settings: "cv05" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* grão de papel global, discreto (não cobre modais/menus em z-50) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.05;
+}
+
+/* Números tabulares consistentes em métricas e tabelas */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Foco visível e coerente em todo componente interativo */
+:where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--cobalt-100);
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--cobalt-100);
+  color: var(--ink-900);
+}
+
+/* Scrollbar discreta */
+.scroll-slim::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: #d7dae0;
+  border-radius: 999px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #eceef2;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Grid de fundo sutil para seções escuras */
+.grid-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------------------------------------------------------------------------
+   Linguagem editorial: kickers em mono, grid de hairlines, réguas
+--------------------------------------------------------------------------- */
+.kicker {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.bg-grid {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.bg-grid-dark {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* máscara de fade para o marquee de plataformas */
+.mask-x {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Grão de papel sutil — dá calor e "impressão", tira a cara de tela gerada */
+.grain-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.045;
+}
+
+/* sombra colorida suave para os blocos vibrantes */
+.shadow-soft {
+  box-shadow: 0 18px 40px -18px rgb(26 21 18 / 0.22);
+}
+.shadow-lift {
+  box-shadow: 0 2px 0 0 var(--ink-900);
+}
